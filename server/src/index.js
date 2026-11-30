@@ -5,6 +5,8 @@ import pool from "./WorkoutRepository/database.js";
 import WorkoutService from "./WorkoutService/WorkoutService.js";
 import UserService from "./UserService/UserService.js";
 import ProgressService from "./ProgressService/ProgressService.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 dotenv.config();
 
@@ -106,6 +108,21 @@ app.get("/api/progress", async (req, res) => {
         });
     }
 });
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+if (process.env.NODE_ENV === "production") {
+    const clientPath = path.resolve(
+        __dirname,
+        "../../client/dist"
+    );
+
+    app.use(express.static(clientPath));
+
+    app.get("/{*splat}", (req, res) => {
+        res.sendFile(path.join(clientPath, "index.html"));
+    });
+}
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
