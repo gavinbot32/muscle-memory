@@ -1,23 +1,31 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+
+import Sidebar from "./WorkoutUI/components/Sidebar.jsx";
+
+import RecordWorkout from "./WorkoutUI/pages/RecordWorkout.jsx";
+import WorkoutHistory from "./WorkoutUI/pages/WorkoutHistory.jsx";
+import Progress from "./WorkoutUI/pages/Progress.jsx";
+
+import "./WorkoutUI/styles/layout.css";
 
 export default function App() {
-    const [status, setStatus] = useState("Connecting..."); //[Current state, func to update state]
-
-    useEffect(() => {
-      //side effect
-        fetch("/api/health")
-            .then(response => response.json())
-            .then(data => setStatus(data.message))
-            .catch(error => {
-                console.error(error);
-                setStatus("Failed to connect to backend");
-            });
-    }, []);
+    const [currentPage, setCurrentPage] = useState("record");
 
     return (
-        <div>
-            <h1>Muscle Memory</h1>
-            <p>{status}</p>
+        <div className="app-layout">
+            <Sidebar
+                currentPage={currentPage}
+                onNavigate={setCurrentPage}
+            />
+
+            <main className="main-content">
+                <div hidden={currentPage !== "record"}>
+                    <RecordWorkout />
+                </div>
+
+                {currentPage === "history" && <WorkoutHistory />}
+                {currentPage === "progress" && <Progress />}
+            </main>
         </div>
     );
 }

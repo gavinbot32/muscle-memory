@@ -1,0 +1,94 @@
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.statistic {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.statistic-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.statistic-value {
+    font-size: 26px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.statistic-unit {
+    margin-left: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.personal-records > p {
+    margin-top: 6px;
+}
+
+.records-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.records-table th,
+.records-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.records-table th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.records-table td {
+    font-size: 14px;
+}
+
+.records-table th:last-child,
+.records-table td:last-child {
+    text-align: right;
+}
+
+.records-empty {
+    padding: 20px 0;
+}
+
+@media (max-width: 1000px) {
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .statistics-grid {
+        gap: 8px;
+    }
+
+    .statistic {
+        padding: 12px;
+    }
+
+    .statistic-value {
+        font-size: 22px;
+    }
+}

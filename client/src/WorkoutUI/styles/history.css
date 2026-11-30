@@ -1,0 +1,144 @@
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.history-entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    width: 100%;
+    padding: 20px;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.history-entry-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-entry-date h2 {
+    font-size: 15px;
+}
+
+.history-entry-date span {
+    font-size: 12px;
+}
+
+.history-entry-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.history-entry-summary strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.history-expand {
+    color: var(--accent);
+    font-size: 12px;
+    min-width: 55px;
+    text-align: right;
+}
+
+.history-entry-content {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.history-exercise + .history-exercise {
+    margin-top: 24px;
+}
+
+.history-exercise h3 {
+    margin-bottom: 12px;
+}
+
+.history-set-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+}
+
+.history-set-table th,
+.history-set-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-set-table th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.history-set-table td {
+    font-size: 13px;
+}
+
+.history-set-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-empty {
+    padding: 32px 0;
+}
+
+.history-empty p {
+    margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+    .history-entry-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .history-entry-date {
+        flex-basis: 100%;
+    }
+
+    .history-entry-summary {
+        margin-left: 0;
+        gap: 12px;
+    }
+
+    .history-expand {
+        margin-left: auto;
+    }
+
+    .history-entry-content {
+        padding: 12px;
+    }
+
+    .history-set-table th,
+    .history-set-table td {
+        padding: 8px 4px;
+    }
+}
